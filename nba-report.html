@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <title>דוח ניתוח NBA – חישוב הסתברות אוטומטי</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #0f172a;
+      color: #e5e7eb;
+      margin: 0;
+      padding: 20px;
+    }
+    h1, h2 {
+      color: #38bdf8;
+    }
+    .card {
+      background: #020617;
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 16px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+    }
+    label {
+      display: block;
+      margin-top: 10px;
+    }
+    input {
+      width: 100%;
+      padding: 8px;
+      margin-top: 4px;
+      border-radius: 8px;
+      border: none;
+    }
+    button {
+      margin-top: 16px;
+      padding: 12px;
+      width: 100%;
+      border-radius: 12px;
+      border: none;
+      background: #38bdf8;
+      color: #020617;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    .result {
+      font-size: 24px;
+      font-weight: bold;
+      text-align: center;
+      margin-top: 12px;
+      color: #22c55e;
+    }
+  </style>
+</head>
+<body>
+
+<h1>🏀 דוח ניתוח NBA – חישוב הסתברות אוטומטי</h1>
+
+<div class="card">
+  <h2>1️⃣ נתוני בסיס</h2>
+  <label>הצלחה במשחקים אחרונים (%)
+    <input type="number" id="base" value="60" />
+  </label>
+
+  <label>התאמת מאצ'־אפ (+/- %)
+    <input type="number" id="matchup" value="5" />
+  </label>
+
+  <label>עייפות / חוץ / פציעות (+/- %)
+    <input type="number" id="context" value="-5" />
+  </label>
+
+  <button onclick="calculate()">חשב הסתברות</button>
+  <div class="result" id="result">—</div>
+</div>
+
+<div class="card">
+  <h2>2️⃣ סיכום מקצועי</h2>
+  <p id="summary">הזן נתונים ולחץ על חישוב</p>
+</div>
+
+<script>
+  function calculate() {
+    const base = parseFloat(document.getElementById('base').value) || 0;
+    const matchup = parseFloat(document.getElementById('matchup').value) || 0;
+    const context = parseFloat(document.getElementById('context').value) || 0;
+
+    let probability = base + matchup + context;
+    if (probability > 95) probability = 95;
+    if (probability < 5) probability = 5;
+
+    document.getElementById('result').innerText = probability.toFixed(1) + '%';
+
+    let confidence = 'נמוכה';
+    if (probability >= 65) confidence = 'בינונית';
+    if (probability >= 75) confidence = 'גבוהה';
+    if (probability >= 85) confidence = 'גבוהה מאוד';
+
+    document.getElementById('summary').innerText =
+      `ההסתברות המשוקללת לאירוע היא ${probability.toFixed(1)}% – רמת ביטחון: ${confidence}.`;
+  }
+</script>
+
+</body>
+</html>
